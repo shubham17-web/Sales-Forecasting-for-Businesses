@@ -46,6 +46,6 @@ created or verified.
 ## Deployment status
 
 The project is deployment-ready but not publicly deployed. Docker Compose,
-Alembic, Render, and Streamlit configuration are prepared. Public URLs and
-GitHub Actions status will remain NOT VERIFIED until external platform access
-is available.
+Alembic, Render, and Streamlit configuration are prepared. Branch `version-2`
+and commit `e8bdbb8` are pushed. GitHub Actions CI run 1 passed. Public URLs
+remain NOT VERIFIED until Render and Streamlit dashboard access is available.

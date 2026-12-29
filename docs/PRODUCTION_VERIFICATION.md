@@ -6,6 +6,9 @@ No public production URLs have been created or verified. Render and Streamlit
 Community Cloud configuration is prepared, but external deployment requires
 explicit approval and platform account access.
 
+GitHub branch `version-2` and commit `e8bdbb8` are pushed. GitHub Actions CI
+run 1 completed successfully.
+
 ## Render configuration
 
 Configured for:

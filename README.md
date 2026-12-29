@@ -127,6 +127,9 @@ Current verified baseline: 62 tests passed.
 
 As of the reviewed V2 verification:
 
+- Branch: `version-2`
+- Commit: `e8bdbb8`
+- GitHub Actions: PASS - CI run 1 completed successfully
 - Public backend URL: NOT DEPLOYED / NOT VERIFIED
 - Public Swagger URL: NOT DEPLOYED / NOT VERIFIED
 - Public Streamlit URL: NOT DEPLOYED / NOT VERIFIED

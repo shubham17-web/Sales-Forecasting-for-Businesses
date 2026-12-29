@@ -154,8 +154,8 @@ authentication and dashboard access.
 
 ## Phase 7 status
 
-- GitHub and CI verification: NOT VERIFIED until the V2 branch is pushed and a
-  workflow run is available.
+- GitHub branch: PASS - `version-2` pushed
+- GitHub Actions: PASS - CI run 1 completed successfully
 - Render backend URL: NOT DEPLOYED
 - Swagger URL: NOT DEPLOYED
 - Streamlit frontend URL: NOT DEPLOYED
