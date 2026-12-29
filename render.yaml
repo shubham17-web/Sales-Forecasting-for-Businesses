@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sales-forecasting-api
+    runtime: python
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.18"
+      - key: DATABASE_URL
+        sync: false
+      - key: ENVIRONMENT
+        value: "production"
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_ECHO
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: FORECAST_PERSISTENCE_ENABLED
+        value: "false"

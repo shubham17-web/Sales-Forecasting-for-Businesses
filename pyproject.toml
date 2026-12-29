@@ -1,0 +1,54 @@
+[project]
+name = "sales-forecasting-for-businesses"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.169.1",
+    "httpx>=0.29.0",
+    "joblib>=1.6.0",
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "plotly>=7.3.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "sqlalchemy>=2.1.10",
+    "streamlit>=1.69.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["backend", "ml", "frontend"]
+branch = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+exclude = [
+    "app.py",
+    "main.py",
+    "create_database.py",
+    "forecasting.py",
+    "model_evaluation.py",
+    "time_series.py",
+    "business_recommendations.py",
+    "sql_queries.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

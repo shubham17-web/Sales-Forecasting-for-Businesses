@@ -1,0 +1,18 @@
+{
+    "model_name": "Categorical Seasonal Regression",
+    "start_date": "2014-01-01",
+    "last_date": "2017-12-01",
+    "training_samples": 36,
+    "testing_samples": 12,
+    "final_training_samples": 48,
+    "selection_metric": "MAE",
+    "metrics": {
+        "MAE": 10793.885226388882,
+        "RMSE": 14557.846785066857,
+        "MAPE": 17.253757765366306
+    },
+    "model_version": "1.0.0",
+    "trained_at": "2026-12-28T07:47:31.579262+00:00",
+    "sklearn_version": "1.9.1",
+    "joblib_version": "1.6.0"
+}
