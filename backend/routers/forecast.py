@@ -87,6 +87,15 @@ def saved_forecasts(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     db: Session = Depends(get_db),
 ):
+    if not settings.FORECAST_PERSISTENCE_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "Forecast history is disabled in the public demo "
+                "for security reasons."
+            ),
+        )
+
     runs = get_saved_forecast_runs(db, offset=offset, limit=limit)
     return [serialize_saved_run(run) for run in runs]
 
@@ -100,6 +109,15 @@ def saved_forecast(
     run_id: int,
     db: Session = Depends(get_db),
 ):
+    if not settings.FORECAST_PERSISTENCE_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "Forecast history is disabled in the public demo "
+                "for security reasons."
+            ),
+        )
+
     run = get_saved_forecast_run(db, run_id)
     if run is None:
         raise HTTPException(

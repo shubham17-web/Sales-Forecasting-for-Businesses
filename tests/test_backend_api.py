@@ -109,6 +109,28 @@ def test_forecast_persistence_disabled_by_default(monkeypatch):
     assert response.status_code == 503
 
 
+def test_saved_forecast_history_disabled_by_default(monkeypatch):
+    monkeypatch.setattr(settings, "FORECAST_PERSISTENCE_ENABLED", False)
+
+    response = client.get("/api/v1/forecast/runs")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == (
+        "Forecast history is disabled in the public demo for security reasons."
+    )
+
+
+def test_saved_forecast_detail_disabled_by_default(monkeypatch):
+    monkeypatch.setattr(settings, "FORECAST_PERSISTENCE_ENABLED", False)
+
+    response = client.get("/api/v1/forecast/runs/1")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == (
+        "Forecast history is disabled in the public demo for security reasons."
+    )
+
+
 def test_saved_forecast_invalid_duration(monkeypatch):
     monkeypatch.setattr(settings, "FORECAST_PERSISTENCE_ENABLED", True)
 

@@ -213,8 +213,14 @@ elif page == "Model Performance":
 elif page == "Forecast History":
     st.title("Saved Forecast History")
     try:
-        runs = api_value("/api/v1/forecast/runs")
-    except APIClientError:
+        runs = fetch("/api/v1/forecast/runs")
+    except APIClientError as exc:
+        if "disabled" in str(exc).lower():
+            st.info(
+                "Forecast history is disabled in the public demo for security reasons."
+            )
+        else:
+            st.error(str(exc))
         st.stop()
 
     if not runs:

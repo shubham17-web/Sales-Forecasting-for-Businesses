@@ -49,3 +49,25 @@ def test_api_client_timeout(_mock_get):
         assert "timeout" in str(exc).lower()
     else:
         raise AssertionError("APIClientError was not raised")
+
+
+@patch("frontend.api_client.requests.get")
+def test_api_client_preserves_disabled_history_detail(mock_get):
+    response = Mock()
+    response.raise_for_status.side_effect = requests.HTTPError("503")
+    response.json.return_value = {
+        "detail": (
+            "Forecast history is disabled in the public demo for security reasons."
+        )
+    }
+    mock_get.return_value = response
+
+    client = APIClient("http://backend:8000")
+
+    try:
+        client.get("/api/v1/forecast/runs")
+    except APIClientError as exc:
+        assert "disabled" in str(exc).lower()
+        assert "security reasons" in str(exc).lower()
+    else:
+        raise AssertionError("APIClientError was not raised")
