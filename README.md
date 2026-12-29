@@ -127,12 +127,15 @@ Current verified baseline: 62 tests passed.
 
 As of the reviewed V2 verification:
 
+- Public frontend: https://sales-forecasting-for-businesses-jh2htqbgs5bzpmgy3qhgkm.streamlit.app/
+- Public backend: https://sales-forecasting-for-businesses.onrender.com
+- Public Swagger: https://sales-forecasting-for-businesses.onrender.com/docs
 - Branch: `version-2`
-- Commit: `e8bdbb8`
-- GitHub Actions: PASS - CI run 1 completed successfully
-- Public backend URL: NOT DEPLOYED / NOT VERIFIED
-- Public Swagger URL: NOT DEPLOYED / NOT VERIFIED
-- Public Streamlit URL: NOT DEPLOYED / NOT VERIFIED
+- Fix commit: `54aec2c`
+- GitHub Actions: PASS
+- Streamlit Forecast History: PASS - the public demo displays "Forecast history is disabled in the public demo for security reasons."
+- Public write endpoint: PASS - forecast persistence remains 503/disabled
+- Test suite: 65 passed
+- Ruff: passed
 - Supabase RLS hardening is complete and verified
 - Public forecast persistence is disabled
-- Public deployment requires Render and Streamlit dashboard authentication

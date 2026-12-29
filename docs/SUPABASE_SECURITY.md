@@ -51,6 +51,10 @@ Supabase security hardening has been approved and applied. Direct `anon` and
 `public.historical_sales`. RLS is enabled on all four application tables.
 Existing row counts and the Alembic revision were preserved.
 
+Public forecast history remains disabled through
+`FORECAST_PERSISTENCE_ENABLED=false`. The public history endpoints return 503
+without querying private forecast records.
+
 Read-only RLS verification:
 
 ```sql

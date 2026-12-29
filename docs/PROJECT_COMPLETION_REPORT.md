@@ -39,13 +39,12 @@ deployment remains blocked on Render and Streamlit account access.
 
 Weighted score: **96/100**.
 
-Docker verification adds a complete Phase 6 pass. Public deployment remains
-partial because Render and Streamlit Community Cloud URLs have not been
-created or verified.
+Docker verification adds a complete Phase 6 pass. Public backend and frontend
+deployment are verified, including the Forecast History security message.
 
 ## Deployment status
 
-The project is deployment-ready but not publicly deployed. Docker Compose,
-Alembic, Render, and Streamlit configuration are prepared. Branch `version-2`
-and commit `e8bdbb8` are pushed. GitHub Actions CI run 1 passed. Public URLs
-remain NOT VERIFIED until Render and Streamlit dashboard access is available.
+The project is publicly deployed and verified. Docker Compose, Alembic,
+Render and Streamlit configuration are active. Branch `version-2` contains
+the forecast history fix and GitHub Actions passes. Public forecast persistence
+remains disabled and Supabase RLS remains active.

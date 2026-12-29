@@ -45,14 +45,15 @@ uv run alembic upgrade head
 uv run python scripts/seed_database.py
 ```
 
-Live RLS/role changes require separate approval.
+Supabase RLS/role hardening is active. Public forecast persistence remains
+disabled with `FORECAST_PERSISTENCE_ENABLED=false`.
 
 ## Streamlit Community Cloud
 
 Deploy `frontend/app.py` and set:
 
 ```text
-BACKEND_BASE_URL=https://your-render-service.example
+BACKEND_BASE_URL=https://sales-forecasting-for-businesses.onrender.com
 ```
 
 Use Streamlit secrets for deployment settings. Do not place database
