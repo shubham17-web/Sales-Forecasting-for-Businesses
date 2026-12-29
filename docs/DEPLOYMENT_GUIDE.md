@@ -58,3 +58,7 @@ BACKEND_BASE_URL=https://sales-forecasting-for-businesses.onrender.com
 
 Use Streamlit secrets for deployment settings. Do not place database
 credentials in the frontend.
+
+Set `API_TIMEOUT_SECONDS=30` for the public frontend to tolerate Render cold
+starts. The API client retries transient timeout and connection failures three
+times without retrying HTTP 4xx/5xx responses.
